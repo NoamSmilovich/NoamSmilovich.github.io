@@ -4,7 +4,8 @@ collection: teaching
 type: "Teaching Assistant — undergraduate &amp; graduate course"
 course: "CS 5331 / 4331"
 venue: "Texas Tech University, Computer Science"
-date: 2025-08-20
+term: "Fall 2025 · Fall 2026"
+date: 2026-08-20
 location: "Lubbock, Texas"
 ---
 

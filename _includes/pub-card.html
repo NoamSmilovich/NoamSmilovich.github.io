@@ -1,34 +1,48 @@
 {%- comment -%}
-  Renders a single publication as a wide text card. Expects `post` to be a
-  _publications item. base_path is already in scope from the parent page.
+  Renders a single publication as a wide card, with an optional looping video
+  (front matter: video, poster, video_alt). Expects `post` to be a _publications item.
 {%- endcomment -%}
 {% assign ptype = '' %}
 {% if post.category == 'conferences' %}{% assign ptype = 'Conference Paper' %}
+{% elsif post.category == 'preprints' %}{% assign ptype = 'Preprint' %}
 {% elsif post.category == 'manuscripts' %}{% assign ptype = 'Journal Article' %}
 {% elsif post.category == 'theses' %}{% assign ptype = 'Thesis' %}
 {% elsif post.category == 'books' %}{% assign ptype = 'Book' %}{% endif %}
-<article class="pub-card">
-  <p class="pub-card__meta">{% if ptype != '' %}{{ ptype }} · {% endif %}{{ post.date | default: "1900-01-01" | date: "%Y" }}</p>
-
-  <h3 class="pub-card__title">
-    <a href="{% if post.paperurl %}{{ post.paperurl }}{% else %}{{ base_path }}{{ post.url }}{% endif %}">{{ post.title }}</a>
-  </h3>
-
-  {% if post.authors %}
-    <p class="pub-card__authors">{{ post.authors | replace: 'N. Smilovich', '<span class="me">N. Smilovich</span>' }}</p>
+{% if post.paperurl %}{% assign title_url = post.paperurl %}{% elsif post.projecturl %}{% assign title_url = post.projecturl %}{% else %}{% assign title_url = post.url | prepend: base_path %}{% endif %}
+<article class="pub-card{% if post.video %} pub-card--media{% endif %}">
+  {% if post.video %}
+  <div class="pub-card__media clip">
+    <video muted loop playsinline preload="metadata" poster="{{ post.poster | relative_url }}" aria-label="{{ post.video_alt | escape }}">
+      <source src="{{ post.video | relative_url }}" type="video/mp4">
+    </video>
+    <button class="clip__toggle" type="button" aria-label="Pause video"><i class="fas fa-pause" aria-hidden="true"></i></button>
+  </div>
   {% endif %}
-  {% if post.venue %}<p class="pub-card__venue">{{ post.venue }}</p>{% endif %}
+  <div class="pub-card__body">
+    <p class="pub-card__meta">{% if ptype != '' %}{{ ptype }} · {% endif %}{{ post.date | default: "1900-01-01" | date: "%Y" }}</p>
 
-  <div class="pub-card__links">
-    {% if post.paperurl %}
-      {% if post.paperurl contains "arxiv" %}
-        <a href="{{ post.paperurl }}"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
-      {% elsif post.category == 'theses' %}
-        <a href="{{ post.paperurl }}"><i class="fas fa-file-lines" aria-hidden="true"></i> Thesis</a>
-      {% else %}
-        <a href="{{ post.paperurl }}"><i class="fas fa-file-lines" aria-hidden="true"></i> Paper</a>
-      {% endif %}
+    <h3 class="pub-card__title">
+      <a href="{{ title_url }}">{{ post.title }}</a>
+    </h3>
+
+    {% if post.authors %}
+      <p class="pub-card__authors">{{ post.authors | replace: 'N. Smilovich', '<strong class="me">N. Smilovich</strong>' }}</p>
     {% endif %}
-    {% if post.slidesurl %}<a href="{{ post.slidesurl }}"><i class="fas fa-display" aria-hidden="true"></i> Slides</a>{% endif %}
+    {% if post.venue %}<p class="pub-card__venue">{{ post.venue }}</p>{% endif %}
+    {% if post.authors contains '*' %}<p class="pub-card__note">* Equal contribution</p>{% endif %}
+
+    <div class="pub-card__links">
+      {% if post.paperurl %}
+        {% if post.paperurl contains "arxiv" %}
+          <a href="{{ post.paperurl }}"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
+        {% elsif post.category == 'theses' %}
+          <a href="{{ post.paperurl }}"><i class="fas fa-file-lines" aria-hidden="true"></i> Thesis</a>
+        {% else %}
+          <a href="{{ post.paperurl }}"><i class="fas fa-file-lines" aria-hidden="true"></i> Paper</a>
+        {% endif %}
+      {% endif %}
+      {% if post.projecturl %}<a href="{{ post.projecturl }}"><i class="fas fa-globe" aria-hidden="true"></i> Project page</a>{% endif %}
+      {% if post.slidesurl %}<a href="{{ post.slidesurl }}"><i class="fas fa-display" aria-hidden="true"></i> Slides</a>{% endif %}
+    </div>
   </div>
 </article>

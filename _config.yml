@@ -12,7 +12,7 @@ site_theme               : "default" # Currently available options are "default"
 title                    : "Noam Smilovich"
 title_separator          : "-"
 name                     : &name "Noam Smilovich"
-description              : &description "Noam Smilovich — Computer Science PhD student at Texas Tech (CI² Lab). Robot learning, reinforcement learning, control & information theory."
+description              : &description "Noam Smilovich — Computer Science PhD student at Texas Tech (CI² Lab). Robot learning through contact: hybrid dynamical systems, differentiable simulation, reinforcement learning and information-theoretic control."
 url                      : https://NoamSmilovich.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io" or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "NoamSmilovich/NoamSmilovich.github.io"
@@ -80,6 +80,8 @@ author:
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
+  preprints:
+    title: 'Preprints'
   books:
     title: 'Books'
   manuscripts:
@@ -168,7 +170,6 @@ include:
   - _pages
   - files
 exclude:
-  - cv  # raw LaTeX CV source (the published CV lives at /cv/ via _pages/cv.md)
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

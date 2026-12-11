@@ -11,41 +11,82 @@ redirect_from:
 <section class="home-hero">
   <canvas class="home-hero__viz" aria-hidden="true"></canvas>
   <div class="home-hero__content">
-    <h1 class="home-hero__title">Intelligent learning for general-purpose robots.</h1>
+    <h1 class="home-hero__title">I work on robot learning through contact.</h1>
+    <p class="home-hero__bio">
+      I'm a PhD student in Computer Science at Texas Tech University, advised by
+      <a href="https://www.depts.ttu.edu/cs/faculty/Stas_tiomkin/stastiomkin.php">Dr.&nbsp;Stas&nbsp;Tiomkin</a> in the
+      <a href="https://ci2ttu.github.io/">CI&sup2;&nbsp;Lab</a>.
+    </p>
     <p class="home-hero__lead">
-      My goal is to enable robots to perform a wide range of tasks through intelligent
-      learning. Naive reinforcement learning alone won't get us there — so I combine ideas
-      from optimal control, information theory, and intrinsic motivation to build agents
-      that learn efficiently and generalize across tasks and environments.
+      Contact makes a robot's dynamics hybrid: smooth motion punctuated by sudden impacts. I use hybrid
+      dynamical systems theory to turn the physics simulator itself into a model for model-based reinforcement
+      learning and information-theoretic control, and going forward I want to learn such models directly
+      from experience.
     </p>
     <div class="home-hero__areas">
       <span class="chip">Robot Learning</span>
-      <span class="chip">Reinforcement Learning</span>
-      <span class="chip">Optimal Control</span>
-      <span class="chip">Information Theory</span>
-      <span class="chip">Intrinsic Motivation</span>
-      <span class="chip">Generative AI</span>
       <span class="chip">Hybrid Dynamical Systems</span>
+      <span class="chip">Model-Based RL</span>
+      <span class="chip">Physics Simulation</span>
+      <span class="chip">Information-Theoretic Control</span>
     </div>
   </div>
 </section>
 
-<div class="section-head"><h2>About</h2></div>
-<div class="about-prose">
-  <p>
-    I came to robotics by an unusual route. I started in electrical engineering — designing RF and
-    5G chips at Qualcomm and Tel Aviv University — before moving into software and then robotics for
-    my PhD. Working across these fields taught me to pick things up quickly and connect ideas that
-    don't usually meet.
-  </p>
-  <p>
-    I also genuinely enjoy working with people. I've been a teaching assistant for several large courses —
-    working closely and in person with students on a senior capstone, and helping teach Generative AI and
-    reinforcement learning classes of up to a hundred students — which earned me my department's
-    <strong>Graduate Teaching Assistant of the Year</strong> award. Explaining hard ideas clearly and
-    helping students get unstuck is one of my favorite parts of the work.
-  </p>
+<div class="section-head">
+  <h2>Research highlights</h2>
+  <a class="section-head__link" href="{{ '/publications/' | relative_url }}">All publications <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
 </div>
+<div class="research-clips">
+  <figure class="research-clip clip">
+    <div class="research-clip__media">
+      <video muted loop playsinline preload="metadata" poster="{{ '/images/research/mbrl-g1.jpg' | relative_url }}" aria-label="A Unitree G1 humanoid running in simulation">
+        <source src="{{ '/images/research/mbrl-g1.mp4' | relative_url }}" type="video/mp4">
+      </video>
+      <button class="clip__toggle" type="button" aria-label="Pause video"><i class="fas fa-pause" aria-hidden="true"></i></button>
+    </div>
+    <figcaption>
+      <strong>Unitree G1 humanoid</strong> running with a policy trained by saltation-corrected SHAC.
+      <a href="https://arxiv.org/abs/2612.17195">Model-Based RL Through Hybrid Transitions</a>
+    </figcaption>
+  </figure>
+  <figure class="research-clip clip">
+    <div class="research-clip__media">
+      <video muted loop playsinline preload="metadata" poster="{{ '/images/research/mbrl-contacts.jpg' | relative_url }}" aria-label="A Unitree Go1 quadruped in slow motion, with a ring at every new contact">
+        <source src="{{ '/images/research/mbrl-contacts.mp4' | relative_url }}" type="video/mp4">
+      </video>
+      <button class="clip__toggle" type="button" aria-label="Pause video"><i class="fas fa-pause" aria-hidden="true"></i></button>
+    </div>
+    <figcaption>
+      <strong>Unitree Go1 in slow motion</strong>, with a ring at every new contact.
+      <a href="https://arxiv.org/abs/2612.17195">Model-Based RL Through Hybrid Transitions</a>
+    </figcaption>
+  </figure>
+  <figure class="research-clip clip">
+    <div class="research-clip__media">
+      <video muted loop playsinline preload="metadata" poster="{{ '/images/research/empowerment-pogo.jpg' | relative_url }}" aria-label="Three pogo hoppers pushed down, not at all, and up: the pushed-up one touches down later and the pushed-down one earlier">
+        <source src="{{ '/images/research/empowerment-pogo.mp4' | relative_url }}" type="video/mp4">
+      </video>
+      <button class="clip__toggle" type="button" aria-label="Pause video"><i class="fas fa-pause" aria-hidden="true"></i></button>
+    </div>
+    <figcaption>
+      <strong>Pogo hoppers</strong>: a small push moves when each one touches down.
+      <a href="https://arxiv.org/abs/2612.09137">Empowerment in Hybrid Dynamical Systems</a>
+    </figcaption>
+  </figure>
+</div>
+
+{% if site.data.news.size > 0 %}
+<div class="section-head"><h2>News</h2></div>
+<ul class="news">
+  {% for n in site.data.news limit: 5 %}
+  <li class="news__item">
+    <span class="news__date">{{ n.date }}</span>
+    <div class="news__body">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
 
 {% if site.data.awards.size > 0 %}
 <div class="section-head"><h2>Awards &amp; Honors</h2></div>
@@ -75,4 +116,5 @@ redirect_from:
 </div>
 
 <script src="/assets/js/hero-lorenz.js" defer></script>
+<script src="{{ '/assets/js/clips.js' | relative_url }}" defer></script>
 

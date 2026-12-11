@@ -3,16 +3,22 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
+description: "Publications and preprints by Noam Smilovich: hybrid dynamical systems, model-based reinforcement learning, empowerment, and robotic control of acoustic waves."
 ---
 
 {% include base_path %}
 
-<!-- One flat, newest-first list of wide publication cards -->
-<div class="pub-grid">
-  {% for post in site.publications reversed %}
-    {% include pub-card.html %}
-  {% endfor %}
-</div>
+{% assign pub_order = "preprints,conferences,manuscripts,books,theses" | split: "," %}
+{% for cat in pub_order %}
+  {% assign cat_posts = site.publications | where: "category", cat | sort: "date" | reverse %}
+  {% if cat_posts.size > 0 %}
+  <div class="section-head"><h2>{{ site.publication_category[cat].title }}</h2></div>
+  <div class="pub-grid">
+    {% for post in cat_posts %}
+      {% include pub-card.html %}
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endfor %}
 
-
-
+<script src="{{ '/assets/js/clips.js' | relative_url }}" defer></script>

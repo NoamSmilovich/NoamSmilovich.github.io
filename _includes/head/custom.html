@@ -60,7 +60,7 @@
   "datePublished": {{ page.date | date: '%Y-%m-%d' | jsonify }},
   "url": {{ _puburl | jsonify }}{% if page.venue %},
   "publisher": {{ page.venue | jsonify }}{% endif %}{% if page.authors %},
-  "author": [{% assign _aus = page.authors | split: ", " %}{% for a in _aus %}{"@type":"Person","name":{{ a | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}
+  "author": [{% assign _aus = page.authors | split: ", " %}{% for a in _aus %}{"@type":"Person","name":{{ a | remove: "*" | strip | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}
 }
 </script>
 {% endif %}
